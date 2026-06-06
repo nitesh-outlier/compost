@@ -218,6 +218,105 @@ const DEMO = [
   },
 ];
 
+/* ---------- Screenshot seed (real-space sample data, no API, no demo badge) ----------
+   Open the app with ?seed=1 to load a coherent, lived-in stream into "my space".
+   Open with ?seed=clear to wipe it. Idempotent — re-seeding just replaces. */
+const DAY = 1000 * 60 * 60 * 24;
+const SEED_IMG =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='220' height='130'><rect width='220' height='130' fill='#2a2218'/><rect x='12' y='12' width='196' height='22' rx='4' fill='#3c3022'/><rect x='12' y='44' width='120' height='14' rx='3' fill='#4a3c2a'/><rect x='12' y='66' width='160' height='14' rx='3' fill='#4a3c2a'/><rect x='12' y='96' width='80' height='22' rx='5' fill='#d6a154'/><text x='22' y='111' font-family='monospace' font-size='11' fill='#1a140d'>Get value</text></svg>`
+  );
+
+function buildSeed() {
+  const now = Date.now();
+  const e = (days, text, reflection, images = []) => ({
+    id: "e_seed_" + days,
+    ts: now - days * DAY,
+    text,
+    images,
+    reflection,
+  });
+  return [
+    e(24, "New quarter starts and I already feel the familiar tightness. Big visible bets this time — the platform talk, the Wave 2 launch, the board demo. First thing I did was write a long list of everything I 'need to learn first.'", {
+      themes: ["quarter-start", "prep", "unease"],
+      connect: "Baseline entry for the stream. Watch whether 'need to learn first' becomes the on-ramp you build so you never have to start the visible bets themselves.",
+      tension: "",
+      sharpen: "Is the learning list actually required for the talk — or is it the thing you do instead of opening the talk?",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(16, "Signed up for two more certifications today. AI eval, agent orchestration. Feels productive. Also did zero rehearsal for the panel on Thursday.", {
+      themes: ["credentials", "avoidance", "prep"],
+      connect: "Picks up the baseline from 8 days ago: the 'learn first' list is turning into real signups, while the panel — the visible thing — stays untouched.",
+      tension: "You called signing up 'productive' in the same breath as admitting you skipped the one thing the panel will actually test.",
+      sharpen: "What are the certs letting you postpone — and is the panel a knowledge problem or a rehearsal problem?",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(12, "Froze in the mock again on the cross-examination question. I KNOW the answer cold. The second someone pushes back I lose the thread.", {
+      themes: ["delivery", "pressure", "prep"],
+      connect: "Same root as the cert thread four days ago: you keep adding knowledge to a gap that isn't made of knowledge.",
+      tension: "You said you know it cold, then described not being able to say it. Those can't both be the problem.",
+      sharpen: "The decision you're dodging: stop studying and start rehearsing out loud, under interruption. When do you book that?",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(9, "Pushed the board demo to next cycle 'to make it tighter.' Nobody asked me to. It was ready enough.", {
+      themes: ["avoidance", "shipping", "perfectionism"],
+      connect: "Third move in the same shape: certs, then more study, now a self-initiated delay. Each one is dressed up as quality.",
+      tension: "'Ready enough' and 'needs to be tighter' are your words, about the same demo, in the same breath.",
+      sharpen: "If it's ready enough, what does the extra cycle actually buy — the work, or the postponement of being judged?",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(7, "Saw a competitor's onboarding flow. Screenshot below. They get to first value in 2 screens. Ours takes 6. We keep adding 'helpful' setup steps.", {
+      themes: ["product", "friction", "scope"],
+      connect: "The pattern crosses from career into product: you add 'helpful' steps the same way you add certs — both delay the payoff.",
+      tension: "Every step you call 'helpful' is a step between the user and the reason they showed up.",
+      sharpen: "Which onboarding step would you fight hardest to keep — and would a brand-new user even notice if it were gone?",
+      isPost: true,
+      postSeed: "Confession: our onboarding had 6 steps. A competitor had 2. We'd called every one of ours 'helpful.' Here's the audit that cut it to 3 and what each deleted step was actually protecting (spoiler: us, not the user).",
+    }, [{ id: "seedimg", display: SEED_IMG }]),
+    e(3, "Told the team I want to slow down and go deeper this quarter. Then I picked up the Wave 2 ownership AND said yes to two talks. What is wrong with me.", {
+      themes: ["capacity", "identity", "ambition"],
+      connect: "The pattern now spans work and product: certs, the delayed demo, the onboarding bloat, and now commitments — all 'more' standing in for 'harder.'",
+      tension: "You announced 'slow down and go deeper,' then did the literal opposite within the same week.",
+      sharpen: "Is 'go deep' something you actually want, or something you think you should want? Your calendar already answered.",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(1, "Realised the thing I keep doing. Whenever real exposure is coming — a panel, a hard conversation, shipping something people will judge — I go acquire instead of rehearse. Certs, features, commitments. Acquisition feels like progress and risks nothing.", {
+      themes: ["self-pattern", "insight", "exposure"],
+      connect: "This names the thread the whole stream was circling: baseline unease (24d), certs (16d), the freeze (12d), the delayed demo (9d), onboarding bloat (7d), overcommitting (3d) — every one the same move.",
+      tension: "",
+      sharpen: "Now that it's named: what's the next thing you're acquiring instead of rehearsing? Catch it in real time, not in hindsight.",
+      isPost: true,
+      postSeed: "Confession: every time real exposure is coming, I acquire instead of rehearse. New cert. New feature. New yes. It feels like progress and risks nothing. The pattern took me 6 brain dumps over 3 weeks to see. Here's how to catch it in yourself before the panel, not after.",
+    }),
+  ];
+}
+
+function applySeed(kind) {
+  const existing = Store.getIndex();
+  existing.forEach((m) => Store.deleteEntry(m.id));
+  if (kind === "clear") {
+    Store.setIndex([]);
+    return;
+  }
+  const seed = buildSeed().sort((a, b) => b.ts - a.ts);
+  seed.forEach((entry) => Store.setEntry(entry));
+  Store.setIndex(
+    seed.map((entry) => ({
+      id: entry.id,
+      ts: entry.ts,
+      preview: entry.text,
+      themes: entry.reflection.themes,
+      isPost: entry.reflection.isPost,
+    }))
+  );
+}
+
 /* ============================================================================
    UI
 ============================================================================ */
@@ -415,6 +514,18 @@ export default function App() {
     full.sort((a, b) => b.ts - a.ts);
     setEntries(full);
   }, []);
+
+  /* ?seed=1 loads sample data into "my space"; ?seed=clear wipes it */
+  useEffect(() => {
+    const seed = new URLSearchParams(window.location.search).get("seed");
+    if (!seed) return;
+    applySeed(seed);
+    window.history.replaceState({}, "", window.location.pathname);
+    setMode("real");
+    setScreen("app");
+    setTab("stream");
+    loadReal();
+  }, [loadReal]);
 
   function enterDemo() {
     setMode("demo");
