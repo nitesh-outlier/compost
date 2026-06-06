@@ -1,7 +1,7 @@
 // Compost service worker — caches the app shell so it opens offline
 // and satisfies the installability criteria for Android's "Install app" prompt.
 
-const CACHE = "compost-shell-v1";
+const CACHE = "compost-shell-v3";
 const SHELL = ["/", "/index.html", "/manifest.json", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
