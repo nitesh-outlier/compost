@@ -219,8 +219,9 @@ const DEMO = [
 ];
 
 /* ---------- Screenshot seed (real-space sample data, no API, no demo badge) ----------
-   Open the app with ?seed=1 to load a coherent, lived-in stream into "my space".
-   Open with ?seed=clear to wipe it. Idempotent — re-seeding just replaces. */
+   ?seed=1 (or ?seed=life) loads the everyday-journaling stream into "my space".
+   ?seed=work loads the builder/career stream.  ?seed=clear wipes it.
+   Idempotent — re-seeding just replaces. */
 const DAY = 1000 * 60 * 60 * 24;
 const SEED_IMG =
   "data:image/svg+xml;utf8," +
@@ -228,15 +229,92 @@ const SEED_IMG =
     `<svg xmlns='http://www.w3.org/2000/svg' width='220' height='130'><rect width='220' height='130' fill='#2a2218'/><rect x='12' y='12' width='196' height='22' rx='4' fill='#3c3022'/><rect x='12' y='44' width='120' height='14' rx='3' fill='#4a3c2a'/><rect x='12' y='66' width='160' height='14' rx='3' fill='#4a3c2a'/><rect x='12' y='96' width='80' height='22' rx='5' fill='#d6a154'/><text x='22' y='111' font-family='monospace' font-size='11' fill='#1a140d'>Get value</text></svg>`
   );
 
-function buildSeed() {
+function makeEntry(prefix) {
   const now = Date.now();
-  const e = (days, text, reflection, images = []) => ({
-    id: "e_seed_" + days,
+  return (days, text, reflection, images = []) => ({
+    id: `e_${prefix}_${days}`,
     ts: now - days * DAY,
     text,
     images,
     reflection,
   });
+}
+
+/* Everyday-journaling stream: a deep, universal thought pattern surfaced across time —
+   self-abandonment / people-pleasing showing up in love, family, money, comparison. */
+function buildLifeSeed() {
+  const e = makeEntry("life");
+  return [
+    e(21, "Sunday again and the dread showed up around 4pm like it always does. Nothing's even wrong this week. I just feel the weight of everyone who needs something from me.", {
+      themes: ["anxiety", "sunday-dread", "obligation"],
+      connect: "Baseline for the stream. Notice the exact words — not 'I have a lot to do' but 'everyone who needs something from me.' Worth watching where that sense of owing comes from.",
+      tension: "",
+      sharpen: "Whose week are you actually dreading — yours, or theirs? Name one thing on the list that's genuinely for you.",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(18, "Snapped at Sam over the dishes again. It wasn't about the dishes. I'd been saying 'it's fine, I've got it' all week and then lost it over a single fork. Felt awful after.", {
+      themes: ["relationship", "resentment", "communication"],
+      connect: "Three days after the Sunday dread: 'everyone needs something from me' is leaking out sideways. The fork caught everything the week quietly stored up.",
+      tension: "You said 'it's fine, I've got it' all week, then proved it very much wasn't. The calm version and the explosion are the same unspoken no.",
+      sharpen: "What were you actually asking for when you said 'I've got it'? The thing you're avoiding: saying the real no before it becomes a fork.",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(15, "Lost 40 minutes to Instagram before bed. Everyone's launching things, buying houses, looking rested. Closed the app feeling like I'm behind on a race I never agreed to run.", {
+      themes: ["comparison", "social-media", "self-worth"],
+      connect: "Same outward gaze as Sunday's dread — measuring yourself by what others seem to have or need, never by what you actually want.",
+      tension: "You feel 'behind' on a race you say you never agreed to run. If you never entered, who's keeping your score?",
+      sharpen: "If no one could see your life this year — no posts, no updates — what would you actually choose to do with it?",
+      isPost: true,
+      postSeed: "Confession: I lost 40 minutes to Instagram and closed it feeling behind on a race I never agreed to run. Here's the question that stopped the spiral — if no one could see my life this year, what would I actually choose? The answer was embarrassingly small and exactly right.",
+    }),
+    e(12, "Mum asked if I'd host the family thing again this year. I heard myself say 'of course, happy to' before I'd even checked how I felt. I am not happy to. I'm tired.", {
+      themes: ["family", "people-pleasing", "boundaries"],
+      connect: "The clearest version of the thread yet: the 'of course' arrives before you do. The yes is automatic; the cost lands later — see the fork (3 days ago), the week of 'I've got it.'",
+      tension: "'Of course, happy to' and 'I am not happy to' are both true, said minutes apart, by you, about the same ask.",
+      sharpen: "The yes left your mouth before you did. What would it cost to buy yourself one sentence: 'let me check and get back to you'?",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(9, "Performance review today. I'd written down everything I wanted to ask for. Then I nodded along, said things were going well, and left having asked for none of it. Again.", {
+      themes: ["work", "self-advocacy", "avoidance"],
+      connect: "The home pattern showed up at work: at home you over-give, in that room you under-ask. Both quietly protect the other person from your needs.",
+      tension: "You prepared the exact asks, then performed 'everything's fine' instead — the same 'I've got it' that detonated over the dishes.",
+      sharpen: "You rehearse the ask, then abandon yourself in the room. What makes your own need the one thing not allowed on the table?",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(6, "Friend cancelled dinner last minute and my whole body relaxed. Then I felt guilty for being relieved. I miss her. I just didn't have anything left to give tonight.", {
+      themes: ["friendship", "depletion", "guilt"],
+      connect: "The relief is data. Every yes in this stream — family, work, Sam — spends from an account you never check. Tonight the cancellation refunded you and your body told the truth before your guilt could argue.",
+      tension: "You miss her AND you were relieved she cancelled. That's not a contradiction — it's a reading of how empty the tank is.",
+      sharpen: "If a cancelled plan feels like oxygen, the problem isn't the plan. What would 'enough left to give' actually require you to stop doing?",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(3, "Bought myself a decent coat. £180. Hid the bag, felt sick about it for an hour. I'll happily drop the same on a gift for someone else without blinking.", {
+      themes: ["money", "self-worth", "guilt"],
+      connect: "The same ledger, now in pounds: spending on others is effortless, spending on yourself triggers shame. The coat is the fork and the 'of course' in another currency.",
+      tension: "£180 is generous for someone else and shameful for you. The number didn't change — only who it was for.",
+      sharpen: "Why does your own comfort need a receipt no one asked you to justify? Notice you didn't hide a single gift.",
+      isPost: false,
+      postSeed: "",
+    }),
+    e(1, "I think I finally see it. I disappear to keep everyone else comfortable. Say yes before I've checked with myself, give past empty, then resent people for taking what I never actually offered freely. The anger was never at them. It's the bill for abandoning myself.", {
+      themes: ["self-pattern", "insight", "boundaries"],
+      connect: "This names the thread every entry was circling: the Sunday dread (21d), the fork with Sam (18d), the late-night scroll (15d), 'of course I'll host' (12d), the silent review (9d), the relief (6d), the hidden coat (3d) — all one move: you leave the room so no one else has to feel uncomfortable.",
+      tension: "",
+      sharpen: "Now that it's named: next time 'of course' wants to jump out ahead of you, can you buy the one sentence — 'let me check and get back to you' — and stay in the room with yourself?",
+      isPost: true,
+      postSeed: "Confession: I disappear to keep everyone else comfortable. I say yes before I've checked with myself, give until I'm empty, then quietly resent people for taking what I never freely offered. Six weeks of journaling to see the anger was never at them — it was the bill for abandoning myself. Here's the one sentence I'm practising instead of 'of course.'",
+    }),
+  ];
+}
+
+/* Builder / career stream: avoidance via acquisition (certs, features, commitments). */
+function buildWorkSeed() {
+  const e = makeEntry("work");
   return [
     e(24, "New quarter starts and I already feel the familiar tightness. Big visible bets this time — the platform talk, the Wave 2 launch, the board demo. First thing I did was write a long list of everything I 'need to learn first.'", {
       themes: ["quarter-start", "prep", "unease"],
@@ -304,7 +382,7 @@ function applySeed(kind) {
     Store.setIndex([]);
     return;
   }
-  const seed = buildSeed().sort((a, b) => b.ts - a.ts);
+  const seed = (kind === "work" ? buildWorkSeed() : buildLifeSeed()).sort((a, b) => b.ts - a.ts);
   seed.forEach((entry) => Store.setEntry(entry));
   Store.setIndex(
     seed.map((entry) => ({
